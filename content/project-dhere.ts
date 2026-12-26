@@ -15,7 +15,7 @@ const image = (file: string, width: number, height: number, alt: string): Projec
   alt,
 });
 
-const listScreen = image('05', 880, 494, '직무 카테고리와 데스크 셋업 게시글 목록 화면');
+const listScreen = image('01', 880, 494, '직무 카테고리와 데스크 셋업 게시글 목록 화면');
 
 export const dhere: Project = {
   slug: 'dhere',
