@@ -13,7 +13,7 @@ export const career: Career = {
       details: [
         {
           label: '대용량 적재',
-          text: 'Db2에서 받은 대용량 CSV를 스트리밍으로 읽어 5,000건 단위 JDBC Batch로 적재했습니다.',
+          text: 'Db2에서 받은 대용량 CSV를 스트리밍으로 읽어 50,000건 단위 JDBC Batch로 적재했습니다.',
         },
         {
           label: '적재 방식 분기',
