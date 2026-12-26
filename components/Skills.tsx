@@ -1,15 +1,26 @@
 import { skillGroups } from '@/content/skills';
 import { Section } from './Section';
-import { TagList } from './TagList';
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <div className="space-y-5">
+    <Section id="skills" title="기술">
+      <p className="-mt-3 mb-8">
+        실무에서 사용한 기술과 현재 학습 중인 기술을 구분해 정리했습니다.
+      </p>
+      <div className="gap-x-10 md:columns-2">
         {skillGroups.map(({ label, items }) => (
-          <div key={label} className="grid gap-2 sm:grid-cols-[5rem_1fr] sm:gap-6">
-            <h3 className="font-semibold text-neutral-900">{label}</h3>
-            <TagList items={items} label={`${label} 기술`} />
+          <div key={label} className="mb-10 break-inside-avoid">
+            <h3 className="border-b border-line pb-3 text-lg font-bold tracking-tight text-accent">
+              {label}
+            </h3>
+            <dl>
+              {items.map(({ name, detail }) => (
+                <div key={name} className="border-b border-line py-3">
+                  <dt className="font-semibold text-ink">{name}</dt>
+                  <dd className="text-[15px]">{detail}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         ))}
       </div>

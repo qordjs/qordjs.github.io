@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { education } from '@/content/education';
 import { career } from '@/content/experience';
 import { profile } from '@/content/profile';
 import { projects } from '@/content/projects';
@@ -15,10 +17,14 @@ function expectValidPeriod({ start, end }: Period) {
   }
 }
 
+const blocks = projects.flatMap(({ sections }) => sections.flatMap((section) => section.blocks));
+
 describe('콘텐츠 데이터', () => {
   it('기간 형식이 올바르고 종료가 시작보다 빠르지 않다', () => {
     const periods = [
       career.period,
+      education.school.period,
+      education.training.period,
       ...career.items.flatMap(({ period }) => period ?? []),
       ...projects.map(({ period }) => period),
     ];
@@ -39,16 +45,37 @@ describe('콘텐츠 데이터', () => {
   it('외부 링크는 https 주소다', () => {
     const urls = [
       profile.github,
-      ...projects.flatMap(({ links }) => [links.notion, links.site, links.repo?.url]),
-    ].filter((url) => url !== undefined);
+      ...projects.flatMap(({ meta }) => meta.flatMap(({ href }) => href ?? [])),
+      ...blocks.flatMap((block) =>
+        block.type === 'challenges'
+          ? block.items.flatMap(({ links = [] }) => links.map(({ href }) => href))
+          : [],
+      ),
+    ];
     urls.forEach((url) => expect(new URL(url).protocol).toBe('https:'));
   });
 
   it('목록이 비어 있지 않다', () => {
-    projects.forEach(({ contributions, stack }) => {
-      expect(contributions.length).toBeGreaterThan(0);
+    projects.forEach(({ sections, stack }) => {
+      expect(sections.length).toBeGreaterThan(0);
       expect(stack.length).toBeGreaterThan(0);
     });
     skillGroups.forEach(({ items }) => expect(items.length).toBeGreaterThan(0));
+  });
+
+  it('이미지 파일이 public에 있고 대체 텍스트가 있다', () => {
+    const images = [
+      ...projects.map(({ thumbnail }) => thumbnail),
+      ...blocks.flatMap((block) => (block.type === 'figure' ? block.images : [])),
+    ];
+    images.forEach(({ src, alt }) => {
+      expect(existsSync(`public${src}`), src).toBe(true);
+      expect(alt).not.toBe('');
+    });
+    expect(existsSync(`public${profile.photo.src}`)).toBe(true);
+  });
+
+  it('내려받을 문서 파일이 public에 있다', () => {
+    profile.documents.forEach(({ href }) => expect(existsSync(`public${href}`), href).toBe(true));
   });
 });
