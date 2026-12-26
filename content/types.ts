@@ -7,7 +7,6 @@ export type Profile = {
   headline: string;
   intro: string;
   values: string;
-  photo: { src: string; width: number; height: number };
   email: string;
   github: string;
   /** 전화번호·생년월일·거주지·고객사 실명을 뺀 공개용 PDF만 연결한다. */

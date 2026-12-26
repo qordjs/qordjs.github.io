@@ -72,7 +72,6 @@ describe('콘텐츠 데이터', () => {
       expect(existsSync(`public${src}`), src).toBe(true);
       expect(alt).not.toBe('');
     });
-    expect(existsSync(`public${profile.photo.src}`)).toBe(true);
   });
 
   it('내려받을 문서 파일이 public에 있다', () => {

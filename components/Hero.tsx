@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { ExternalLink } from './ExternalLink';
 import { Icon } from './Icon';
@@ -14,24 +13,16 @@ export function Hero() {
       aria-labelledby="name"
       className="grid gap-8 border-b border-line py-12 md:grid-cols-[1fr_1.15fr] md:gap-10 md:py-[72px]"
     >
-      <div className="flex items-start justify-between gap-6 md:flex-col md:justify-start">
-        <div>
-          <h1
-            id="name"
-            className="text-6xl leading-none font-extrabold tracking-tighter text-ink md:text-[88px]"
-          >
-            {profile.name}
-          </h1>
-          <p className="mt-5 text-xl leading-snug font-semibold tracking-tight md:text-[27px]">
-            {profile.title}
-          </p>
-        </div>
-        <Image
-          {...profile.photo}
-          alt={`${profile.name} 프로필 사진`}
-          priority
-          className="w-24 rounded-xl md:w-32"
-        />
+      <div>
+        <h1
+          id="name"
+          className="text-6xl leading-none font-extrabold tracking-tighter text-ink md:text-[88px]"
+        >
+          {profile.name}
+        </h1>
+        <p className="mt-5 text-xl leading-snug font-semibold tracking-tight md:text-[27px]">
+          {profile.title}
+        </p>
       </div>
       <div className="md:pt-2">
         <p className="text-2xl leading-snug font-bold tracking-tight text-ink">
