@@ -129,11 +129,11 @@ export const career: Career = {
       details: [
         {
           label: '데이터 계산·조회',
-          text: 'RSU 관련 임직원 주식보상 데이터를 계산하고 조회하는 기능을 고객사 내부 프레임워크 환경에서 개발했습니다.',
+          text: 'RSU 관련 임직원 주식보상 데이터를 계산하고 조회하는 기능을 Nexacro와 Spring 기반 고객사 내부 프레임워크로 개발했습니다.',
         },
         {
           label: '차트 시각화',
-          text: 'Chart.js를 활용해 주식보상 데이터를 차트로 보여주는 화면을 개발했습니다.',
+          text: 'Chart.js 차트를 HTML 페이지로 만들고, Nexacro WebBrowser 컴포넌트로 화면에 띄워 주식보상 데이터를 보여주도록 개발했습니다.',
         },
       ],
     },
