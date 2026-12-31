@@ -37,8 +37,10 @@ describe('콘텐츠 데이터', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it('프로젝트는 최신순이다', () => {
-    const starts = projects.map(({ period }) => period.start);
+  it('대표 프로젝트가 먼저고 나머지는 최신순이다', () => {
+    const [featured, ...rest] = projects;
+    expect(featured.slug).toBe('picture-portal');
+    const starts = rest.map(({ period }) => period.start);
     expect(starts).toEqual([...starts].sort().reverse());
   });
 
