@@ -7,11 +7,12 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { profile } from '@/content/profile';
 
 const title = `${profile.name} | ${profile.title}`;
+const description = profile.intro.replaceAll('\n\n', ' ');
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://qordjs.github.io'),
   title,
-  description: profile.intro,
+  description,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     url: '/',
     siteName: title,
     title,
-    description: profile.intro,
+    description,
   },
   twitter: { card: 'summary_large_image' },
 };

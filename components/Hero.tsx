@@ -28,8 +28,8 @@ export function Hero() {
         <p className="text-2xl leading-snug font-bold tracking-tight text-ink">
           {profile.headline}
         </p>
-        <p className="mt-5 text-[17px] leading-[1.75]">{profile.intro}</p>
-        <p className="mt-3 text-[17px] leading-[1.75]">{profile.values}</p>
+        <p className="mt-5 text-[17px] leading-[1.75] whitespace-pre-line">{profile.intro}</p>
+        <p className="mt-[1.75em] text-[17px] leading-[1.75]">{profile.values}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {profile.documents.map(({ label, href, fileName }, index) => (
             <a
