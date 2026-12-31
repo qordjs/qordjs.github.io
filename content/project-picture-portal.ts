@@ -14,11 +14,11 @@ export const picturePortal: Project = {
   name: 'Picture Portal',
   tagline: '통합 이미지 처리 플랫폼',
   period: { start: '2025.12', end: '2026.07' },
-  card: 'IP별 API 호출 제한과 Caffeine 캐시, 외부 OCR이 실패할 때의 대체 처리, 한·영 전환 기능을 구현했습니다.',
+  card: 'Bucket4j와 Caffeine으로 IP별 API 호출을 제한하고, 외부 OCR이 실패하면 PaddleOCR로 전환하는 대체 처리를 구현했습니다.',
   stack: ['Java', 'Spring Boot', 'Next.js', 'TypeScript', 'FastAPI', 'Python'],
   thumbnail: homeScreen,
   summary:
-    '이미지 포맷 변환·압축·크기 조절·배경 제거·업스케일·OCR 등 다양한 이미지 처리 기능을 한곳에서 제공하는 웹 플랫폼입니다. Spring Boot와 Python FastAPI를 연동했으며, 개인 기여는 API 요청 제어·Caffeine 캐시·OCR 대체 처리·한·영 전환 기능을 중심으로 정리했습니다.',
+    '이미지 포맷 변환·압축·크기 조절·배경 제거·업스케일·OCR 등 다양한 이미지 처리 기능을 한곳에서 제공하는 웹 플랫폼입니다. Spring Boot와 Python FastAPI를 연동했으며, 개인 기여는 IP별 API 호출 제한·OCR 대체 처리·한·영 전환 기능을 중심으로 정리했습니다.',
   meta: [
     {
       label: '유형',
@@ -28,7 +28,7 @@ export const picturePortal: Project = {
     {
       label: '개인 담당',
       value:
-        'API 로깅·IP별 호출 제한, Caffeine 캐시 전환, OCR 통합·후처리, 한·영 전환 토글 및 다국어 UI, 번역 서비스, 공통 오류 처리, AI 프롬프트 모듈화 및 일부 화면 상태 관리',
+        'API 로깅·IP별 호출 제한(Bucket4j·Caffeine), OCR 통합·후처리, 한·영 전환 토글 및 다국어 UI, 번역 서비스, 공통 오류 처리, AI 프롬프트 모듈화 및 일부 화면 상태 관리',
     },
     {
       label: '기술',
@@ -97,7 +97,7 @@ export const picturePortal: Project = {
           type: 'challenges',
           items: [
             {
-              title: 'IP별 API 호출 제한 및 Caffeine 캐시 수명 관리',
+              title: 'IP별 API 호출 제한과 버킷 저장소 수명 관리',
               points: [
                 {
                   label: '상황',

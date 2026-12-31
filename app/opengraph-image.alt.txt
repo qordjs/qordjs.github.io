@@ -1,1 +1,1 @@
-백언, Backend-focused Full-stack Developer. 백엔드에서 시작해, 서비스 전체를 설계합니다.
+백언, Backend-focused Full-stack Developer. 데이터 정합성과 유지보수성을 중심으로, 백엔드부터 화면까지 구현합니다.

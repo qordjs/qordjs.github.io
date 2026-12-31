@@ -17,7 +17,6 @@ export const education: Education = {
   certificates: [
     { name: '정보처리기사', date: '2026.09.11' },
     { name: 'SQLD', date: '2024.12.13' },
-    { name: '운전면허 1종 보통' },
   ],
   awards: [
     { name: '예수교대한성결교회 캐릭터 공모전', detail: '장려상', date: '2023.04' },

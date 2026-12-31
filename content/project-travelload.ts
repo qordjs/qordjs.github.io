@@ -24,16 +24,12 @@ export const travelload: Project = {
     {
       label: '개인 담당',
       value:
-        '장소·경유지 입력 흐름, 장소 자동완성 검색, 지도 미리보기, 여행 조건 상태 관리, 최초 진입 화면 구성',
+        '프런트엔드: 장소·경유지 입력 흐름, 장소 자동완성 검색, 지도 미리보기, 여행 조건 상태 관리, 최초 진입 화면 구성',
     },
     {
       label: '기술',
       value:
         'Next.js (Pages Router), React, TypeScript, CSS Modules, Spring Boot, MyBatis, MariaDB, Kakao Maps/Local/Mobility API, TourAPI',
-    },
-    {
-      label: 'AI 활용',
-      value: 'Orca로 화면(Antigravity)·서버(Codex) 에이전트 분업, 교차 검토 후 직접 확인해 반영',
     },
   ],
   sections: [
@@ -69,6 +65,18 @@ export const travelload: Project = {
               text: 'React Context를 중심으로 다단계 입력 상태를 공유하고 `sessionStorage`로 화면 간 여행 조건 유지',
             },
             {
+              label: '저장값 복원',
+              text: '저장된 값 중 형식과 좌표가 올바른 장소만 복원하고, 읽을 수 없는 값은 지운 뒤 기본값으로 시작하도록 처리',
+            },
+            {
+              label: '공통 레이아웃',
+              text: '상단바, 단계 진행률, 하단 버튼을 묶은 여행 계획 공통 레이아웃 작성',
+            },
+            {
+              label: '카카오맵 로딩 정리',
+              text: '여러 화면에 중복된 SDK 주소를 하나로 모으고 스크립트 초기화 시점을 통일',
+            },
+            {
               label: '화면 진입 흐름',
               text: '초기 여행 계획 입력 화면으로 진입하도록 라우팅 연결',
             },
@@ -76,12 +84,7 @@ export const travelload: Project = {
         },
         {
           type: 'note',
-          text: 'Spring 추천 조회 API, 경로 기준점 생성, 코스 빌더는 팀 성과로 분리해 표시했습니다.',
-        },
-        { type: 'heading', text: '멀티 에이전트 분업과 교차 검토 (Orca)' },
-        {
-          type: 'text',
-          text: '팀 내 역할은 화면 단위로 나눴고, 담당 화면은 프런트엔드와 서버를 함께 맡았습니다. Orca에서 화면은 Antigravity, 서버는 Codex 에이전트로 나눠 병렬로 개발하고, 두 에이전트가 서로의 결과물을 교차 검토하도록 구성했습니다. 검토를 거친 결과물은 직접 확인한 뒤 반영했습니다.',
+          text: '프런트엔드를 담당했습니다. Spring 추천 조회 API, 경로 기준점 생성, 코스 빌더는 팀 성과로 분리해 표시했습니다.',
         },
       ],
     },

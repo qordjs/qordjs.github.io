@@ -15,7 +15,8 @@ const image = (file: string, width: number, height: number, alt: string): Projec
   alt,
 });
 
-const listScreen = image('01', 880, 494, '직무 카테고리와 데스크 셋업 게시글 목록 화면');
+const cover = image('01', 1600, 802, 'Dhere 최종 발표 자료 표지');
+const listScreen = image('05', 880, 494, '직무 카테고리와 데스크 셋업 게시글 목록 화면');
 
 export const dhere: Project = {
   slug: 'dhere',
@@ -24,7 +25,7 @@ export const dhere: Project = {
   period: { start: '2023.12.17', end: '2024.01.12' },
   card: 'DB 설계와 회원 기능, 게시글 등록·수정·삭제를 맡았고, 사진 위 제품 마커를 백분율 좌표로 저장하도록 구현했습니다.',
   stack: ['Java', 'Spring Boot', 'JSP', 'MyBatis', 'MySQL', 'jQuery', 'AWS RDS'],
-  thumbnail: listScreen,
+  thumbnail: cover,
   summary:
     '사용자가 자신의 데스크 셋업과 데스크테리어를 이미지 및 제품 정보와 함께 공유하고, 직무별 게시물·태그 검색과 팔로우·스크랩 등 커뮤니티 기능으로 다른 사용자의 작업 환경을 탐색할 수 있도록 기획했습니다.',
   meta: [
@@ -45,7 +46,7 @@ export const dhere: Project = {
       blocks: [
         {
           type: 'figure',
-          images: [image('01', 1600, 802, 'Dhere 최종 발표 자료 표지')],
+          images: [cover],
           caption: '최종 발표 자료 표지',
         },
         { type: 'heading', text: '기획 의도' },
